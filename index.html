@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>emulator.sh</title>
+<meta name="description" content="Old programs, running unchanged in your browser. Drop in QBasic programs, or type one, and run it.">
+<link rel="stylesheet" href="/shell/vga-font.css">
+<link rel="stylesheet" href="/shell/shell.css">
+</head>
+<body data-view="home">
+<!-- Every address (/, /qbasic, /qbasic/<hash>) loads this page; shell/shell.js shows the right view. -->
+<header class="menubar">
+  <nav class="crumbs" aria-label="Where you are">
+    <a class="brand" href="/">emulator.sh</a><span id="crumb-system" hidden> / <a id="crumb-system-link" href="/"></a></span><span id="crumb-title" hidden> / <span id="title"></span></span>
+  </nav>
+</header>
+
+<main class="views" id="views">
+  <div class="view home" id="view-home" hidden>
+    <h1 class="home-title">Run old programs in your browser.</h1>
+    <p class="lead">Drop the files and they run as they did on the original machine. Nothing is uploaded: they stay in this tab.</p>
+    <section class="dropzone" aria-label="Your files">
+      <p class="dropzone-title">Drop files here</p>
+      <p class="dropzone-hint">A .zip, a folder, or program files</p>
+      <p class="actions">
+        <button type="button" class="button primary" id="home-open">Choose files</button>
+        <button type="button" class="button" id="home-open-folder">Choose a folder</button>
+      </p>
+    </section>
+    <p class="home-status" id="home-status" role="status"></p>
+    <h2 class="section-title">Systems</h2>
+    <ul class="system-list" id="system-list"></ul>
+  </div>
+</main>
+
+<footer class="statusbar">
+  <p class="status" id="status" role="status"></p>
+  <p class="credits">Pixel font: Oldschool PC Font Pack by VileR (int10h.org), CC BY-SA 4.0</p>
+</footer>
+
+<input type="file" id="open-files" class="file-input" multiple tabindex="-1" aria-hidden="true">
+<input type="file" id="open-folder" class="file-input" webkitdirectory multiple tabindex="-1" aria-hidden="true">
+<div class="drop-overlay" id="drop-overlay" hidden>
+  <p class="drop-message dialog" id="drop-label">Drop to run these files</p>
+</div>
+
+<script src="/shell/files.js"></script>
+<script src="/shell/hash.js"></script>
+<script src="/shell/systems.js"></script>
+<script src="/shell/shell.js"></script>
+</body>
+</html>

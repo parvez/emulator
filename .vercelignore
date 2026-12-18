@@ -1,0 +1,6 @@
+# Only the site itself is deployed; tests and build tools stay in the repo.
+tests
+tools
+systems/*/tests
+systems/*/tools
+README.md

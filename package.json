@@ -1,0 +1,13 @@
+{
+  "name": "emulator",
+  "version": "2.0.0",
+  "description": "emulator.sh: old programs, running unchanged in the browser. QBasic first.",
+  "private": true,
+  "scripts": {
+    "start": "node tools/serve.js",
+    "test": "node tests/run-tests.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
