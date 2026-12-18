@@ -30,6 +30,8 @@ Both need only Node.js 20 or newer; there are no dependencies to install. A loca
 
 **Online:** the site is static. `vercel.json` sends every address that isn't a real file to `index.html`, and `.vercelignore` leaves tests and tools out of the deployment. Any static host with a similar "single-page app" fallback works.
 
+**Security headers:** `vercel.json` also sets a strict Content Security Policy (only the site's own scripts, styles and font; no framing) and a few other headers. `npm start` sends the same headers, so anything the policy would block shows up locally first. See `SECURITY.md`.
+
 ## QBasic
 
 ### Load your own programs
@@ -110,7 +112,9 @@ Make `canonical` independent of how the files arrived (zip or folder, line endin
 | `systems/qbasic/tests/` | Engine and package tests, with programs whose output is checked against real QBasic |
 | `tests/` | The test runner and the shell's tests |
 | `tools/serve.js` | The local server for `npm start` |
-| `vercel.json` | Hosting: every address goes to `index.html` |
+| `vercel.json` | Hosting: every address goes to `index.html`, plus the security headers |
+| `.github/` | CI (`npm test` on every pull request), a check of the workflows themselves (zizmor), and weekly Dependabot updates for the actions |
+| `SECURITY.md` | How to report a problem, and what the site does and doesn't touch |
 
 ## Credits
 
