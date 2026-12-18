@@ -566,7 +566,7 @@
       s.put(r1, c1, ch[0], a); s.put(r1, c2, ch[1], a); s.put(r2, c1, ch[2], a); s.put(r2, c2, ch[3], a);
     }
 
-    // ---------- GET fields (READ edits them; see input.js) ----------
+    // ---------- GET fields (READ edits them: see input.js) ----------
     makeGet(c, r, col) {
       const nameTok = c.name().toUpperCase();
       let alias = null, name = nameTok;
@@ -608,7 +608,7 @@
       g.funcs = funcs;
       const t = g.type;
       if (t === 'C') g.tpl = template || 'X'.repeat(g.value.length || 1);
-      else if (t === 'N') g.tpl = template || '9'.repeat(g.field ? g.field.len : 10).replace(/9(?=9{0}$)/, '9');
+      else if (t === 'N') g.tpl = template || '9'.repeat(g.field ? g.field.len : 10);
       else if (t === 'D') { const w = this.settings.century ? 10 : 8; g.tpl = DB.dtoc(D(null), this.settings).replace(/ /g, '9').padEnd(w, '9').slice(0, w); }
       else g.tpl = template && /[Yy]/.test(template) ? 'Y' : 'L';
       if (t === 'N' && !template && g.field && g.field.dec) {
