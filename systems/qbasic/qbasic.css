@@ -1,0 +1,365 @@
+/* The QBasic page, in the look of the MS-DOS editor QBasic used: a blue
+   screen, a grey menu bar, grey dialogs with a hard black shadow and their
+   title on the border, buttons written < like this >, double-line frames and
+   a cyan status line. Every colour is from the EGA palette.
+
+   Every rule is scoped to body[data-view="qbasic"], which the shell sets
+   while a QBasic page is showing, so none of this reaches the landing page.
+   The shell's header, footer and drop overlay are restyled here too. */
+
+body[data-view="qbasic"] {
+  --black: #000000;
+  --blue: #0000AA;      /* EGA 1: the screen */
+  --cyan: #00AAAA;      /* EGA 3: the status line */
+  --grey: #AAAAAA;      /* EGA 7: menus, dialogs, text on blue */
+  --shade: #555555;     /* EGA 8: quieter text on grey */
+  --light-blue: #5555FF;/* EGA 9: quiet text on blue */
+  --yellow: #FFFF55;    /* EGA 14: the one highlight */
+  --white: #FFFFFF;     /* EGA 15 */
+  --vga: 'VGA 8x16', ui-monospace, 'Cascadia Mono', Menlo, Consolas, monospace;
+  --shadow: 8px 8px 0 var(--black);
+}
+
+body[data-view="qbasic"] {
+  font-family: var(--vga);
+  font-size: 16px;
+  line-height: 20px;
+  -webkit-font-smoothing: none;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeSpeed;
+}
+body[data-view="qbasic"] {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--blue);
+  color: var(--grey);
+}
+body[data-view="qbasic"] h1,
+body[data-view="qbasic"] h2,
+body[data-view="qbasic"] h3,
+body[data-view="qbasic"] p { margin: 0; font-size: inherit; font-weight: normal; }
+body[data-view="qbasic"] button,
+body[data-view="qbasic"] select,
+body[data-view="qbasic"] input,
+body[data-view="qbasic"] textarea { font: inherit; color: inherit; }
+body[data-view="qbasic"] a { color: inherit; }
+body[data-view="qbasic"] :focus-visible { outline: 2px dashed var(--yellow); outline-offset: 2px; }
+
+/* ---------- menu bar: the address, as a path ---------- */
+body[data-view="qbasic"] .menubar {
+  background: var(--grey);
+  color: var(--black);
+  padding: 2px 16px;
+}
+body[data-view="qbasic"] .crumbs { overflow-wrap: anywhere; }
+body[data-view="qbasic"] .crumbs a { text-decoration: none; padding: 0 2px; }
+body[data-view="qbasic"] .crumbs a:hover { background: var(--black); color: var(--grey); }
+body[data-view="qbasic"] .crumbs .brand { margin-left: -2px; }
+
+/* ---------- status line ---------- */
+body[data-view="qbasic"] .statusbar {
+  position: sticky;
+  bottom: 0;
+  z-index: 5;
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  background: var(--cyan);
+  color: var(--black);
+  padding: 2px 16px;
+}
+body[data-view="qbasic"] .statusbar .status { min-width: 0; overflow-wrap: anywhere; }
+body[data-view="qbasic"] .statusbar .credits { flex: 0 1 auto; min-width: 0; overflow-wrap: anywhere; color: var(--blue); }
+
+/* ---------- dialogs: grey, a black line inside, title on the line ---------- */
+body[data-view="qbasic"] .dialog {
+  background: var(--grey);
+  color: var(--black);
+  box-shadow: var(--shadow);
+  padding: 10px;
+  position: relative;
+}
+body[data-view="qbasic"] .dialog::before {                    /* the single black line inside the box */
+  content: '';
+  position: absolute;
+  inset: 8px;
+  border: 2px solid var(--black);
+  pointer-events: none;
+}
+body[data-view="qbasic"] .dialog-title {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  margin: -10px 0 0;
+  line-height: 20px;
+}
+body[data-view="qbasic"] .dialog-title span { background: var(--grey); padding: 0 8px; }
+body[data-view="qbasic"] .dialog > :not(.dialog-title) { position: relative; z-index: 1; }
+
+/* ---------- frames: a double grey line with the title on it, as in QBasic ---------- */
+body[data-view="qbasic"] .frame {
+  position: relative;
+  border: 6px double var(--grey);
+  padding: 4px;
+}
+body[data-view="qbasic"] .frame-title {
+  position: absolute;
+  top: -13px;
+  left: 0; right: 0;
+  text-align: center;
+  line-height: 20px;
+  pointer-events: none;
+}
+body[data-view="qbasic"] .frame-title span { background: var(--blue); color: var(--white); padding: 0 8px; }
+/* ---------- buttons: < Like this > ---------- */
+body[data-view="qbasic"] .btn {
+  -webkit-tap-highlight-color: transparent;
+  display: inline-block;
+  background: none;
+  border: 0;
+  padding: 2px 4px;
+  margin: 0;
+  line-height: 20px;
+  color: inherit;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+body[data-view="qbasic"] .btn::before { content: '<'; margin-right: 1ch; }
+body[data-view="qbasic"] .btn::after { content: '>'; margin-left: 1ch; }
+body[data-view="qbasic"] .btn:hover,
+body[data-view="qbasic"] .btn:focus-visible { background: var(--black); color: var(--white); outline: none; }
+body[data-view="qbasic"] .btn[aria-pressed="true"] { background: var(--black); color: var(--yellow); }
+body[data-view="qbasic"] .buttons { display: flex; flex-wrap: wrap; gap: 4px 12px; }
+body[data-view="qbasic"] select {
+  background: var(--grey);
+  color: var(--black);
+  border: 0;
+  border-radius: 0;
+  padding: 2px 4px;
+}
+
+body[data-view="qbasic"] kbd { font: inherit; background: var(--black); color: var(--grey); padding: 0 4px; white-space: nowrap; }
+
+/* ---------- dropping files ---------- */
+body[data-view="qbasic"] .drop-overlay {
+  position: fixed; inset: 0; z-index: 10;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(0, 0, 170, 0.8);
+  pointer-events: none;
+}
+body[data-view="qbasic"] .drop-overlay .drop-message { font-size: 32px; line-height: 36px; padding: 32px 40px; max-width: 90vw; text-align: center; }
+
+/* ---------- the shell's header, footer and overlay, in QBasic colours ---------- */
+body[data-view="qbasic"] .views { padding: 32px 24px 48px; }
+body[data-view="qbasic"] .crumbs { max-width: none; margin: 0; color: inherit; }
+body[data-view="qbasic"] .crumbs a { color: inherit; }
+body[data-view="qbasic"] .crumbs a:hover { text-decoration: none; }
+body[data-view="qbasic"] .brand { font-family: inherit; font-size: inherit; line-height: inherit; color: inherit; }
+body[data-view="qbasic"] .crumbs a.brand:hover { color: var(--grey); }
+body[data-view="qbasic"] .statusbar { font-size: inherit; line-height: inherit; }
+body[data-view="qbasic"] .statusbar > * { max-width: none; margin: 0; }
+body[data-view="qbasic"] .drop-message { border: 0; border-radius: 0; font-weight: normal; color: var(--black); }
+
+body[data-view="qbasic"] .qb {
+  max-width: 1360px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  gap: 32px;
+  align-items: start;
+}
+body[data-view="qbasic"] .qb-main,
+body[data-view="qbasic"] .qb-side { display: grid; gap: 28px; min-width: 0; }
+body[data-view="qbasic"] .qb-main { gap: 12px; }
+
+body[data-view="qbasic"] .screen-frame { background: var(--black); }
+body[data-view="qbasic"] .screen-frame .frame-title span { background: var(--grey); color: var(--black); }
+
+/* ---------- the screen ---------- */
+body[data-view="qbasic"] .screen-wrap { position: relative; background: var(--black); cursor: default; }
+body[data-view="qbasic"] .screen-wrap:focus { outline: none; }
+body[data-view="qbasic"] .screen-wrap:focus-visible { outline: 2px dashed var(--yellow); outline-offset: 2px; }
+body[data-view="qbasic"] #screen {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  image-rendering: pixelated;
+  background: var(--black);
+}
+body[data-view="qbasic"] .screen-wrap:fullscreen { display: flex; align-items: center; justify-content: center; }
+body[data-view="qbasic"] .screen-wrap:fullscreen #screen { width: auto; height: 100%; max-width: 100%; max-height: 100%; }
+
+/* the QBasic error box, over the screen */
+body[data-view="qbasic"] .error-dialog {
+  position: absolute;
+  left: 50%; top: 50%;
+  transform: translate(-50%, -50%);
+  width: min(92%, 520px);
+  padding: 22px 26px 16px;
+}
+body[data-view="qbasic"] .error-dialog::before { inset: 6px; }
+body[data-view="qbasic"] .dialog-where { margin-top: 8px; color: var(--blue); }
+body[data-view="qbasic"] .dialog-line {
+  margin: 10px 0 0;
+  padding: 4px 8px;
+  background: var(--blue);
+  color: var(--grey);
+  font: inherit;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+body[data-view="qbasic"] .dialog-line:empty { display: none; }
+body[data-view="qbasic"] .dialog-buttons { justify-content: center; margin-top: 14px; }
+
+/* ---------- toolbars (on the blue screen) ---------- */
+body[data-view="qbasic"] .toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+}
+body[data-view="qbasic"] .toolbar .btn:hover,
+body[data-view="qbasic"] .toolbar .btn:focus-visible { background: var(--grey); color: var(--black); }
+body[data-view="qbasic"] .toolbar .btn[aria-pressed="true"] { background: var(--grey); color: var(--black); }
+body[data-view="qbasic"] .speed { display: inline-flex; align-items: center; gap: 8px; margin-left: auto; }
+
+/* ---------- editor: grey on blue, like the QBasic editor ---------- */
+body[data-view="qbasic"] .editor-frame { margin-top: 20px; }
+body[data-view="qbasic"] .editor {
+  display: flex;
+  height: 464px;
+  min-height: 160px;
+  resize: vertical;
+  overflow: hidden;
+}
+body[data-view="qbasic"] .gutter,
+body[data-view="qbasic"] #editor {
+  margin: 0;
+  font: inherit;
+  line-height: 16px;
+  padding: 8px 0 24px;
+}
+body[data-view="qbasic"] .gutter {
+  flex: none;
+  width: 6ch;
+  padding-right: 1ch;
+  padding-bottom: 64px;     /* room to follow the editor past a horizontal scrollbar */
+  text-align: right;
+  color: var(--light-blue);
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+}
+body[data-view="qbasic"] #editor {
+  flex: 1;
+  min-width: 0;
+  padding-left: 2ch;
+  padding-right: 12px;
+  border: 0;
+  border-radius: 0;
+  resize: none;
+  background: var(--blue);
+  color: var(--grey);
+  caret-color: var(--white);
+  tab-size: 8;
+  white-space: pre;
+  overflow: auto;
+}
+body[data-view="qbasic"] #editor::placeholder { color: var(--light-blue); }
+body[data-view="qbasic"] #editor::selection { background: var(--grey); color: var(--blue); }
+body[data-view="qbasic"] #editor:focus { outline: none; }
+body[data-view="qbasic"] .editor:focus-within { outline: 2px dashed var(--yellow); outline-offset: -2px; }
+body[data-view="qbasic"] .editor-bar { padding: 8px 0 2px; }
+body[data-view="qbasic"] .ed-status { flex: 1 1 260px; color: var(--grey); text-align: right; }
+
+/* ---------- keys ---------- */
+body[data-view="qbasic"] .keypad { margin-top: 24px; padding: 26px 26px 22px; }
+body[data-view="qbasic"] .keypad .hint { max-width: 52ch; }
+body[data-view="qbasic"] .keypad-keys { display: flex; flex-wrap: wrap; gap: 16px 28px; margin-top: 14px; }
+body[data-view="qbasic"] .special-keys { display: grid; grid-template-columns: repeat(4, minmax(72px, auto)); gap: 6px; align-content: start; }
+body[data-view="qbasic"] .numpad { display: grid; grid-template-columns: repeat(4, 48px); grid-auto-rows: 40px; gap: 6px; }
+body[data-view="qbasic"] .key {
+  border: 0; border-radius: 0;
+  background: var(--black);
+  color: var(--grey);
+  padding: 2px 6px;
+  min-height: 32px;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+}
+body[data-view="qbasic"] .key:hover { color: var(--white); }
+body[data-view="qbasic"] .key.is-down { background: var(--white); color: var(--black); }
+body[data-view="qbasic"] .key span { margin-left: 2px; }
+body[data-view="qbasic"] .numpad .tall { grid-row: span 2; }
+body[data-view="qbasic"] .numpad .wide { grid-column: span 2; }
+body[data-view="qbasic"] .type-btn { margin-top: 14px; display: none; }
+body[data-view="qbasic"] .type-input { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+@media (hover: none) { body[data-view="qbasic"] .type-btn { display: inline-block; } }
+
+/* ---------- program list ---------- */
+body[data-view="qbasic"] .programs,
+body[data-view="qbasic"] .info { padding: 26px 22px 20px; }
+body[data-view="qbasic"] .pkg-name { color: var(--black); overflow-wrap: anywhere; }
+body[data-view="qbasic"] .pkg-notes { margin-top: 8px; color: var(--blue); overflow-wrap: anywhere; }
+body[data-view="qbasic"] .pkg-notes p + p { margin-top: 6px; }
+body[data-view="qbasic"] .menu { margin-top: 12px; }
+body[data-view="qbasic"] .menu details + details { margin-top: 10px; }
+body[data-view="qbasic"] .menu summary { cursor: pointer; color: var(--blue); padding: 2px 0; }
+body[data-view="qbasic"] .menu ul { list-style: none; margin: 4px 0 0; padding: 0; max-height: 50vh; overflow: auto; }
+body[data-view="qbasic"] .prog {
+  display: block;
+  width: 100%;
+  text-align: left;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: var(--black);
+  padding: 3px 8px;
+  cursor: pointer;
+}
+body[data-view="qbasic"] .prog .meta {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  color: var(--blue);
+}
+body[data-view="qbasic"] .prog:hover,
+body[data-view="qbasic"] .prog:focus-visible { background: var(--black); color: var(--white); outline: none; }
+body[data-view="qbasic"] .prog:hover .meta,
+body[data-view="qbasic"] .prog:focus-visible .meta { color: var(--grey); }
+body[data-view="qbasic"] .prog[aria-current="true"] { background: var(--black); color: var(--yellow); }
+body[data-view="qbasic"] .prog[aria-current="true"] .meta { color: var(--grey); }
+body[data-view="qbasic"] .data-files { color: var(--blue); overflow-wrap: anywhere; padding: 4px 0 2px; }
+body[data-view="qbasic"] .side-buttons { margin: 14px 0 0 -4px; }
+
+/* ---------- about ---------- */
+body[data-view="qbasic"] .info h3 { color: var(--black); overflow-wrap: anywhere; }
+body[data-view="qbasic"] .info .file { margin-top: 4px; color: var(--blue); }
+body[data-view="qbasic"] .info .about { margin-top: 10px; }
+body[data-view="qbasic"] .info .note { margin-top: 10px; padding-left: 10px; box-shadow: inset 4px 0 0 var(--blue); }
+body[data-view="qbasic"] .keys { margin: 12px 0 0; display: grid; grid-template-columns: max-content 1fr; gap: 6px 12px; align-items: baseline; }
+body[data-view="qbasic"] .keys dt,
+body[data-view="qbasic"] .keys dd { margin: 0; }
+
+/* ---------- narrower screens ---------- */
+@media (max-width: 960px) {
+  body[data-view="qbasic"] .qb { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  body[data-view="qbasic"] .editor { height: 376px; }
+}
+@media (max-width: 520px) {
+  body[data-view="qbasic"] .speed { margin-left: 0; }
+  body[data-view="qbasic"] .special-keys { grid-template-columns: repeat(4, minmax(0, 1fr)); width: 100%; }
+}
+
+@media (max-width: 700px) {
+  body[data-view="qbasic"] .views { padding: 20px 12px 32px; }
+  body[data-view="qbasic"] .statusbar { gap: 0 24px; }
+}
