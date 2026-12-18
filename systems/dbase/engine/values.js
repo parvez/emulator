@@ -107,7 +107,7 @@
   function display(v, settings) {
     switch (type(v)) {
       case 'C': return v;
-      case 'N': return numShow(v);
+      case 'N': return v.w ? str(v.n, v.w, v.d) : numShow(v);   // a field shows at its own width
       case 'D': return dtoc(v, settings);
       case 'L': return v ? '.T.' : '.F.';
     }
