@@ -1,0 +1,15 @@
+version: 2
+updates:
+  # The actions in .github/workflows, all in one weekly pull request.
+  # (The site itself has no npm dependencies, so there is nothing else to update.)
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    # Wait a week after a release, so a bad or hijacked one is likely caught
+    # and pulled before it reaches this repo.
+    cooldown:
+      default-days: 7
+    groups:
+      github-actions:
+        patterns: ["*"]
