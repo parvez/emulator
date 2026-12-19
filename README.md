@@ -2,7 +2,7 @@
 
 Old programs, running unchanged in your browser. Drop the files on the page and they run as they did on the original machine. Or type a program and run it.
 
-The first system is **QBasic 1.1** for MS-DOS.
+The systems are **QBasic 1.1** for MS-DOS and **dBase III Plus**.
 
 It is plain HTML, CSS and JavaScript. There is no build step, no server code and no DOSBox. Each system is a small engine that reads the original files and runs them.
 
@@ -14,10 +14,12 @@ It is plain HTML, CSS and JavaScript. There is no build step, no server code and
 | `/qbasic` | QBasic, ready for files to be dropped in |
 | `/qbasic/new` | A blank program in the editor |
 | `/qbasic/<hash>` | A set of files, named by its fingerprint |
+| `/dbase` | dBase III Plus, ready for programs and tables to be dropped in |
+| `/dbase/<hash>` | A set of dBase files, named by its fingerprint |
 
 The `<hash>` is a fingerprint of the files a system runs (see `shell/hash.js`). The same files always get the same address, whether they arrive as a zip, a folder or loose files. Changing one byte gives a new address.
 
-**Nothing is stored yet.** Files stay in the browser tab that opened them, and nothing is uploaded. If you open a `/qbasic/<hash>` link anywhere else, it asks for the files. When the same files are dropped, they run at that address again. When storage is added later, the fingerprint becomes the key the files are stored under, and links will work everywhere.
+**Nothing is stored yet.** Files stay in the browser tab that opened them, and nothing is uploaded. If you open a `/qbasic/<hash>` or `/dbase/<hash>` link anywhere else, it asks for the files. When the same files are dropped, they run at that address again. When storage is added later, the fingerprint becomes the key the files are stored under, and links will work everywhere.
 
 ## Run it
 
@@ -73,6 +75,27 @@ Old programs use empty `FOR` loops as delays, so their speed depends on the PC. 
 
 Ctrl+Esc and Alt+F4 belong to the operating system, and laptops often have no numeric keypad. Press **Keys** under the screen for on-screen keys that send them. On touch screens they show from the start.
 
+## dBase III Plus
+
+### Load your programs and tables
+
+Drop a folder, a `.zip` or loose files: `.PRG` programs with the `.DBF` tables, `.NDX` indexes and `.MEM` files they use. Folders are kept, because dBase apps often sit in folders of their own and the same name can turn up in two of them. A program runs with its own folder as the current directory, so `USE`, `DO` and `SET PROCEDURE TO` find files there first and then from the top. A zip inside a folder opens into a folder of its own name.
+
+A program starts by itself when a `CONFIG.DB` at the top says `COMMAND = DO <name>`, when it is the only program no other program runs, or when it is the only program. Otherwise the programs are listed by folder to pick from. dBase's own files (`DBASE.EXE`, `.OVL`, `.MSG`, `HELP.DBS`) and other machine code are left out: they are not needed and cannot run.
+
+**Changes to tables stay in the browser tab.** The Tables panel lists every table a program changed, to download as a `.DBF` file. **Start over** goes back to the files you dropped.
+
+### What the engine supports
+
+The dBase III Plus language, read as dBase reads it: `&` macros are expanded when a line runs (also inside strings), and keywords, commands and functions can be cut to their first four letters (`CLEA`, `REPL`, `APPE BLAN`, `SUBS(`).
+
+- **Programs:** `DO ... WITH` (parameters by reference), `PROCEDURE` files, `PARAMETERS`, `PUBLIC`/`PRIVATE` and their release on `RETURN`, `IF`, `DO WHILE`/`LOOP`/`EXIT`, `DO CASE`, `TEXT`, `RETURN TO MASTER`, `CANCEL`, `QUIT`, `SAVE`/`RESTORE` (real `.MEM` files)
+- **Screen:** `?`, `??`, `@ ... SAY ... GET ... PICTURE ... RANGE`, `READ`, `@ ... CLEAR TO`, `@ ... TO ... DOUBLE`, `CLEAR`, `SET COLOR` with blinking text, `WAIT`, `ACCEPT`, `INPUT`, `INKEY()`, `READKEY()` with dBase III Plus's codes, and Esc putting every field back
+- **Tables:** `USE`, `SELECT` (10 work areas), `GO`, `SKIP`, `LOCATE`/`CONTINUE`, `SEEK`/`FIND`, `INDEX ON`, `SET INDEX`/`ORDER`/`FILTER`/`DELETED`/`EXACT`, `REPLACE`, `APPEND BLANK`/`FROM`, `DELETE`, `RECALL`, `PACK`, `ZAP`, `COUNT`, `SUM`, `AVERAGE`, `COPY [STRUCTURE] TO`, `SORT`, `LIST`, `DISPLAY`, `ERASE`, `RENAME`. Indexes are rebuilt from the key expression in each `.NDX` file.
+- **Functions:** all of dBase III Plus's, from `ABS()` to `YEAR()`, with every `SET DATE` format and `SET CENTURY`
+
+An error shows dBase's own message with the line, and offers **Cancel** or **Ignore** (skip the line and carry on), as dBase does. Not supported yet: the dot prompt, `BROWSE`, `EDIT`, `APPEND` and `CREATE` screens, printing, `REPORT FORM`, `SET RELATION` and format files. They stop with a clear message. DOS commands (`RUN`, `!`) and machine code (`LOAD`, `CALL`) are skipped, and the status line says so.
+
 ## Adding a system
 
 The shell knows nothing about QBasic; QBasic is one folder under `systems/`. To add another system (say `gwbasic` or `logo`):
@@ -110,6 +133,11 @@ Make `canonical` independent of how the files arrived (zip or folder, line endin
 | `systems/qbasic/view.js` | The QBasic page: screen, menu, keypad, editor |
 | `systems/qbasic/qbasic.css` | The QBasic page's MS-DOS editor look (blue screen, grey dialogs, `< buttons >`, status line), scoped to its own pages |
 | `systems/qbasic/tests/` | Engine and package tests, with programs whose output is checked against real QBasic |
+| `systems/dbase/engine/` | The dBase engine: `values.js` (numbers, dates, PICTURE), `expr.js` (expressions and functions), `dbf.js` (tables), `program.js` (loading programs), `dbase.js` (the machine and its commands), `input.js` (READ, WAIT and the keyboard), `screen.js` (QBasic's text screen with blinking) |
+| `systems/dbase/package.js` | Turns dropped files into a dBase package, and back into fingerprint files |
+| `systems/dbase/view.js` | The dBase page: screen, status bar, programs by folder, tables to download, error box |
+| `systems/dbase/dbase.css` | The dBase III Plus look (black screen, reverse-video bars), scoped to its own pages |
+| `systems/dbase/tests/` | Expression, table, machine, input and package tests |
 | `tests/` | The test runner and the shell's tests |
 | `tools/serve.js` | The local server for `npm start` |
 | `vercel.json` | Hosting: every address goes to `index.html`, plus the security headers |

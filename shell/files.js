@@ -58,12 +58,22 @@
       else { skipped.push(name + ' (unsupported compression)'); continue; }
       if (/\.zip$/i.test(name) && depth < 2) {
         const inner = await readZip(data, name, depth + 1);
-        files.push(...inner.files); skipped.push(...inner.skipped);
+        files.push(...within(name, inner.files)); skipped.push(...inner.skipped);
         continue;
       }
       files.push({ path: name, bytes: data, date: dosDate(date) });
     }
     return { files, skipped };
+  }
+
+  // A zip that sits in a folder opens into a folder of its own name there
+  // (CG/OLD.ZIP -> CG/OLD/...), so its files don't mix with the others.
+  // A zip on its own, at the top, opens at the top.
+  function within(zipPath, files) {
+    const slash = zipPath.lastIndexOf('/');
+    if (slash < 0) return files;
+    const prefix = zipPath.slice(0, slash + 1) + zipPath.slice(slash + 1).replace(/\.zip$/i, '') + '/';
+    return files.map(f => Object.assign({}, f, { path: prefix + f.path }));
   }
 
   // ---------- where files come from ----------
@@ -126,7 +136,7 @@
       if (/\.zip$/i.test(item.path)) {
         zips++; zipName = item.path.replace(/^.*\//, '');
         const z = await readZip(bytes, zipName, 0);
-        files.push(...z.files);
+        files.push(...within(item.path, z.files));
         z.skipped.forEach(s => notes.push('Skipped ' + s + '.'));
       } else files.push({ path: item.path, bytes, date });
     }

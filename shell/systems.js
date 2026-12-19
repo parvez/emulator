@@ -43,6 +43,39 @@
         '/systems/qbasic/package.js',
         '/systems/qbasic/view.js'
       ]
+    },
+    {
+      id: 'dbase',
+      name: 'dBase III Plus',
+      about: 'dBase III Plus programs with their tables: forms, menus, indexes and reports. Drop .PRG and .DBF files, a folder or a .zip.',
+      accepts: '.PRG programs with their .DBF tables, a folder of them, or a .zip',
+      links: [
+        { path: '/dbase', label: 'Open dBase' }
+      ],
+      // programs count most; tables alone are a weak hint
+      detect(files) {
+        let n = 0;
+        for (const f of files) {
+          if (/\.(prg|prc)$/i.test(f.path)) n += 2;
+          else if (/\.dbf$/i.test(f.path)) n += 1;
+        }
+        return n;
+      },
+      styles: ['/systems/dbase/dbase.css'],
+      // the screen is QBasic's VGA text screen, so its font and screen code load first
+      scripts: [
+        '/systems/qbasic/engine/fonts.js',
+        '/systems/qbasic/engine/screen.js',
+        '/systems/dbase/engine/values.js',
+        '/systems/dbase/engine/expr.js',
+        '/systems/dbase/engine/dbf.js',
+        '/systems/dbase/engine/screen.js',
+        '/systems/dbase/engine/program.js',
+        '/systems/dbase/engine/dbase.js',
+        '/systems/dbase/engine/input.js',
+        '/systems/dbase/package.js',
+        '/systems/dbase/view.js'
+      ]
     }
   ];
 
