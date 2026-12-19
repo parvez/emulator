@@ -110,6 +110,9 @@ module.exports = async function (t) {
 
   t.section('Picking a system');
   t.check(Emu.detectSystem([{ path: 'x/GAME.bas' }]) === Emu.findSystem('qbasic'), '.bas files go to QBasic');
+  const dbase = Emu.findSystem('dbase');
+  t.check(!!dbase && Emu.detectSystem([{ path: 'CG/CG.PRG' }, { path: 'CG/W.DBF' }]) === dbase, '.prg and .dbf files go to dBase');
+  t.check(Emu.detectSystem([{ path: 'A.BAS' }, { path: 'B.BAS' }, { path: 'C.BAS' }, { path: 'DATA.DBF' }]) === Emu.findSystem('qbasic'), 'a table among QBasic programs stays with QBasic');
   t.check(Emu.detectSystem([{ path: 'readme.txt' }, { path: 'x.old' }]) === null, 'files no system claims go nowhere');
   // a system's styles must only apply on its own pages, never on the landing page or other systems
   const fs = require('fs'), path = require('path');

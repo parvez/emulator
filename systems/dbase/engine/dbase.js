@@ -401,6 +401,12 @@
       else { console.error(e); this.error = Object.assign({ message: 'Internal error: ' + (e && e.message) }, where); }
       this.setStatus('error', this.error);
     }
+    // give up after an error (dBase's "Cancel")
+    cancel() {
+      if (this.status !== 'error') return;
+      this.frames = []; this.wait = null; this.error = null;
+      this.setStatus('stopped', { cancel: true });
+    }
     // carry on after an error, skipping the line that failed (dBase's "Ignore")
     ignore() {
       if (this.status !== 'error' || !this.frames.length) return;
