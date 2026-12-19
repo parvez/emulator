@@ -538,7 +538,10 @@
         const dbl = c.take('DOUBLE');
         if (!dbl) c.take('PANEL');
         c.done();
-        return this.box(r, col, r2, c2, dbl ? BOX.double : BOX.single);
+        this.box(r, col, r2, c2, dbl ? BOX.double : BOX.single);
+        // dBase leaves the cursor just past the bottom right corner
+        s.r = Math.max(r, r2); s.c = Math.min(79, Math.max(col, c2) + 1);
+        return;
       }
       let rr = r, cc = col, said = false;
       s.r = r; s.c = col;

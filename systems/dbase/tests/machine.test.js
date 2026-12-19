@@ -167,6 +167,8 @@ ENDTEXT
 @ 20,5 CLEAR TO 21,8
 NM = "Ada  "
 @ 15,0 SAY "Name:" GET NM
+@ 17,2 TO 17,9 DOUBLE
+? "below the line"
 ` }, 'SCR.PRG');
   t.check(ch(m, 1, 1) === 201 && ch(m, 1, 10) === 187 && ch(m, 4, 1) === 200 && ch(m, 4, 10) === 188 && ch(m, 1, 5) === 205 && ch(m, 2, 1) === 186, 'a DOUBLE box uses double lines');
   t.check([1, 2, 3, 4, 5].every(c => ch(m, 6, c) === 196), 'a one-row box is a line');
@@ -176,6 +178,7 @@ NM = "Ada  "
   t.check(row(m, 11) === 'line one' && row(m, 12) === '  line two' && at(m, 11, 0) === 0x07, 'TEXT prints its lines below the cursor in the default colour');
   t.check(at(m, 20, 5) === 0x07 && at(m, 20, 4) === 0x1E && at(m, 21, 8) === 0x07 && at(m, 21, 9) === 0x1E, '@ ... CLEAR TO clears a rectangle');
   t.check(row(m, 15) === 'Name: Ada' && at(m, 15, 6) === 0x70 && at(m, 15, 0) === 0x07, 'GET shows its value in the enhanced colour after a space, got "' + row(m, 15) + '" ' + at(m, 15, 6));
+  t.check(row(m, 18) === 'below the line', 'after a box the cursor is past its bottom right corner, so ? goes below it, got "' + row(m, 18) + '"');
   t.check(m.status === 'ended', 'screen program ends');
 
   t.section('Tables');
