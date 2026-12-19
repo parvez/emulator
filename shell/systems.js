@@ -41,6 +41,7 @@
         '/systems/qbasic/engine/sound.js',
         '/systems/qbasic/engine/qbasic.js',
         '/systems/qbasic/package.js',
+        '/systems/qbasic/samples.js',
         '/systems/qbasic/view.js'
       ]
     },
@@ -74,6 +75,7 @@
         '/systems/dbase/engine/dbase.js',
         '/systems/dbase/engine/input.js',
         '/systems/dbase/package.js',
+        '/systems/dbase/samples.js',
         '/systems/dbase/view.js'
       ]
     }

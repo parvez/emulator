@@ -277,5 +277,19 @@ USE EMPTY
   }, 'APP/MAIN.PRG');
   expect(m, ['sub', '         2', 'hello'], 'a program finds files in its own folder first, then from the top');
 
+  t.section('Fern sample');
+  t.load('systems/dbase/samples.js');
+  t.check(Array.isArray(DB.samples) && DB.samples.length >= 1, 'dBase offers at least one sample');
+  const fern = (DB.samples || []).find(s => s.file === 'FERN.PRG');
+  t.check(!!fern, 'one of them is FERN.PRG');
+  if (fern) {
+    let cerr = null;
+    try { DB.compileProgram(fern.source, fern.file); } catch (e) { cerr = e; }
+    t.check(!cerr, 'the fern sample compiles' + (cerr ? ` (${cerr.message})` : ''));
+    const mm = run({ 'FERN.PRG': fern.source }, 'FERN.PRG');
+    let stars = 0; for (let r = 0; r <= 22; r++) for (let c = 0; c < 80; c++) if (ch(mm, r, c) === 42) stars++;
+    t.check(stars > 100, 'running the fern plots many points (' + stars + ')');
+  }
+
   Object.defineProperty(globalThis, 'performance', { value: realPerformance, configurable: true, writable: true });
 };

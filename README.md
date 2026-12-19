@@ -46,6 +46,10 @@ Drop any of these on the page, or use **Open a zip or files** / **Open a folder*
 
 Programs (`.BAS`) appear in the menu. Every other file goes on a virtual disk, so `OPEN`, `BLOAD`, `CHAIN` and `RUN "file"` find them. A program starts by itself if it is the only one, or if a `.BAT` file runs it with `QBASIC /RUN`. Files saved as UTF-8 are converted back to PC characters, so box-drawing characters look right.
 
+### Try a sample
+
+Nothing to hand? The **Fern sample** button runs a built-in program: a graphical Barnsley fern, drawn dot by dot with `SCREEN 12` and `PSET`. Press a key to stop it.
+
 ### Write or change a program
 
 **New program** (or `/qbasic/new`) opens the editor; **Edit** opens the program that is running. Press **F5** or **Ctrl+Enter** to run.
@@ -84,6 +88,10 @@ Drop a folder, a `.zip` or loose files: `.PRG` programs with the `.DBF` tables, 
 A program starts by itself when a `CONFIG.DB` at the top says `COMMAND = DO <name>`, when it is the only program no other program runs, or when it is the only program. Otherwise the programs are listed by folder to pick from. dBase's own files (`DBASE.EXE`, `.OVL`, `.MSG`, `HELP.DBS`) and other machine code are left out: they are not needed and cannot run.
 
 **Changes to tables stay in the browser tab.** The Tables panel lists every table a program changed, to download as a `.DBF` file. **Start over** goes back to the files you dropped.
+
+### Try a sample
+
+The **Fern sample** button runs a built-in program: a Barnsley fern in text mode. dBase III Plus has no graphics and no random function, so it runs the chaos game with a hand-written random-number generator and plots characters with `@ ... SAY`. Press a key to stop it.
 
 ### What the engine supports
 
@@ -131,11 +139,13 @@ Make `canonical` independent of how the files arrived (zip or folder, line endin
 | `systems/qbasic/engine/` | The QBasic engine: `qbasic.js` (lexer, compiler, virtual machine), `screen.js`, `sound.js`, `fonts.js` |
 | `systems/qbasic/package.js` | Turns dropped files into a QBasic package, and back into fingerprint files |
 | `systems/qbasic/view.js` | The QBasic page: screen, menu, keypad, editor |
+| `systems/qbasic/samples.js` | Built-in sample programs (the fern), offered as buttons |
 | `systems/qbasic/qbasic.css` | The QBasic page's MS-DOS editor look (blue screen, grey dialogs, `< buttons >`, status line), scoped to its own pages |
 | `systems/qbasic/tests/` | Engine and package tests, with programs whose output is checked against real QBasic |
 | `systems/dbase/engine/` | The dBase engine: `values.js` (numbers, dates, PICTURE), `expr.js` (expressions and functions), `dbf.js` (tables), `program.js` (loading programs), `dbase.js` (the machine and its commands), `input.js` (READ, WAIT and the keyboard), `screen.js` (QBasic's text screen with blinking) |
 | `systems/dbase/package.js` | Turns dropped files into a dBase package, and back into fingerprint files |
 | `systems/dbase/view.js` | The dBase page: screen, status bar, programs by folder, tables to download, error box |
+| `systems/dbase/samples.js` | Built-in sample programs (the fern), offered as buttons |
 | `systems/dbase/dbase.css` | The dBase III Plus look (black screen, reverse-video bars), scoped to its own pages |
 | `systems/dbase/tests/` | Expression, table, machine, input and package tests |
 | `tests/` | The test runner and the shell's tests |
