@@ -96,6 +96,13 @@ module.exports = async function (t) {
     t.check(zipped.files[0].date === '1994-06-03', 'zip dates are read, got ' + zipped.files[0].date);
     const nested = await Emu.files.read({ list: [{ path: 'outer.zip', bytes: makeZip([{ path: 'inner.zip', bytes: zip, store: true }]) }] });
     t.check(nested.files.length === 2, 'a zip inside a zip is opened');
+    // a zip that sits in a folder opens into a folder of its own name, beside the other files
+    const inFolder = await Emu.files.read({ list: [
+      { path: 'Apps/CG/OLD.ZIP', bytes: makeZip([{ path: 'VIEW.PRG', bytes: enc('? 1\r\n') }]) },
+      { path: 'Apps/CG/VIEW.PRG', bytes: enc('? 2\r\n') },
+      { path: 'Apps/MENU.PRG', bytes: enc('? 3\r\n') }
+    ], rootName: 'Apps' });
+    t.check(inFolder.files.map(f => f.path).sort().join() === 'CG/OLD/VIEW.PRG,CG/VIEW.PRG,MENU.PRG', 'a zip inside a folder keeps its files apart from the folder\'s own, got ' + inFolder.files.map(f => f.path).sort().join());
     let bad = null;
     try { await Emu.files.read({ list: [{ path: 'broken.zip', bytes: enc('not a zip') }] }); } catch (e) { bad = e.message; }
     t.check(bad && /not a zip file/.test(bad), 'a broken zip gets a plain message');
