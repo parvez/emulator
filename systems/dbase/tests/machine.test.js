@@ -277,18 +277,21 @@ USE EMPTY
   }, 'APP/MAIN.PRG');
   expect(m, ['sub', '         2', 'hello'], 'a program finds files in its own folder first, then from the top');
 
-  t.section('Fern sample');
+  t.section('Sample');
   t.load('systems/dbase/samples.js');
   t.check(Array.isArray(DB.samples) && DB.samples.length >= 1, 'dBase offers at least one sample');
-  const fern = (DB.samples || []).find(s => s.file === 'FERN.PRG');
-  t.check(!!fern, 'one of them is FERN.PRG');
-  if (fern) {
+  const sample = (DB.samples || []).find(s => s.file === 'PLANETS.PRG');
+  t.check(!!sample, 'one of them is the Planets database');
+  if (sample) {
     let cerr = null;
-    try { DB.compileProgram(fern.source, fern.file); } catch (e) { cerr = e; }
-    t.check(!cerr, 'the fern sample compiles' + (cerr ? ` (${cerr.message})` : ''));
-    const mm = run({ 'FERN.PRG': fern.source }, 'FERN.PRG');
-    let stars = 0; for (let r = 0; r <= 22; r++) for (let c = 0; c < 80; c++) if (ch(mm, r, c) === 42) stars++;
-    t.check(stars > 100, 'running the fern plots many points (' + stars + ')');
+    try { DB.compileProgram(sample.source, sample.file); } catch (e) { cerr = e; }
+    t.check(!cerr, 'the Planets sample compiles' + (cerr ? ` (${cerr.message})` : ''));
+    const files = { 'PLANETS.PRG': sample.source };
+    for (const d of (sample.files || [])) files[d.path] = new Uint8Array(Buffer.from(d.b64, 'base64'));
+    const mm = run(files, 'PLANETS.PRG');
+    const text = out(mm).join('\n');
+    t.check(/Mercury/.test(text) && /Neptune/.test(text), 'the report lists the planets from the shipped table');
+    t.check(/Planets: 8/.test(text) && /Total moons: 288/.test(text), 'the report counts the rows and totals a numeric column');
   }
 
   Object.defineProperty(globalThis, 'performance', { value: realPerformance, configurable: true, writable: true });

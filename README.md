@@ -91,7 +91,7 @@ A program starts by itself when a `CONFIG.DB` at the top says `COMMAND = DO <nam
 
 ### Try a sample
 
-The **Fern sample** button runs a built-in program: a Barnsley fern in text mode. dBase III Plus has no graphics and no random function, so it runs the chaos game with a hand-written random-number generator and plots characters with `@ ... SAY`. Press a key to stop it.
+The **Planets sample** button runs a built-in program with a small table: it opens `PLANETS.DBF` and prints a formatted report of the eight planets, with a count and a column total. It shows what dBase is for \u2014 a table, a loop over records, `PICTURE` formatting and `@ ... SAY`.
 
 ### What the engine supports
 
@@ -145,7 +145,7 @@ Make `canonical` independent of how the files arrived (zip or folder, line endin
 | `systems/dbase/engine/` | The dBase engine: `values.js` (numbers, dates, PICTURE), `expr.js` (expressions and functions), `dbf.js` (tables), `program.js` (loading programs), `dbase.js` (the machine and its commands), `input.js` (READ, WAIT and the keyboard), `screen.js` (QBasic's text screen with blinking) |
 | `systems/dbase/package.js` | Turns dropped files into a dBase package, and back into fingerprint files |
 | `systems/dbase/view.js` | The dBase page: screen, status bar, programs by folder, tables to download, error box |
-| `systems/dbase/samples.js` | Built-in sample programs (the fern), offered as buttons |
+| `systems/dbase/samples.js` | Built-in sample programs (the Planets database) with any data they need, offered as buttons |
 | `systems/dbase/dbase.css` | The dBase III Plus look (black screen, reverse-video bars), scoped to its own pages |
 | `systems/dbase/tests/` | Expression, table, machine, input and package tests |
 | `tests/` | The test runner and the shell's tests |
