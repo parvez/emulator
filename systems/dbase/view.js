@@ -357,6 +357,18 @@
     // ---------- controls ----------
     $('db-open').addEventListener('click', shell.openFiles);
     $('db-open-folder').addEventListener('click', shell.openFolder);
+    const unb64 = b64 => { const bin = atob(b64); const u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); return u; };
+    for (const s of (DB.samples || [])) {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'db-btn'; b.textContent = s.name + ' sample';
+      if (s.about) b.title = s.about;
+      b.addEventListener('click', () => {
+        const files = [{ path: s.file, bytes: DB.toBytes(s.source) }];
+        for (const d of (s.files || [])) files.push({ path: d.path, bytes: unb64(d.b64) });
+        shell.commit(DB.prepare({ name: s.name, notes: [], files }), { run: s.file });
+      });
+      $('db-open-folder').parentNode.appendChild(b);
+    }
     $('db-run').addEventListener('click', () => { if (selected) runProgram(selected); });
     $('db-stop').addEventListener('click', () => { hideError(); machine.stop(); });
     $('db-full').addEventListener('click', () => {

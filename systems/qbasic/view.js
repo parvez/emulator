@@ -540,6 +540,15 @@
     // ---------- controls ----------
     $('btn-open').addEventListener('click', shell.openFiles);
     $('btn-open-folder').addEventListener('click', shell.openFolder);
+    for (const s of (QB.samples || [])) {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'btn'; b.textContent = s.name + ' sample';
+      if (s.about) b.title = s.about;
+      b.addEventListener('click', () => {
+        shell.commit(QB.prepare({ name: s.name, notes: [], files: [{ path: s.file, bytes: QB.toBytes(s.source) }] }), { run: s.file });
+      });
+      $('btn-open-folder').parentNode.appendChild(b);
+    }
     $('btn-run').addEventListener('click', () => {
       if (pkg.fresh || (awaitingPick && editorWin.hidden === false)) runEditor();
       else if (selected && pkg.programs[selected] != null) runProgram(selected);

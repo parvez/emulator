@@ -138,5 +138,23 @@ module.exports = async function (t) {
   }
   t.check(QB.fromUnicode('\u2554 \u2019 \u{1F600}') === '\xc9 \' ?', 'typed box drawing becomes PC characters, curly quotes become straight, the rest becomes ?');
 
+  t.section('Fern sample');
+  t.load('systems/qbasic/samples.js');
+  t.check(Array.isArray(QB.samples) && QB.samples.length >= 1, 'QBasic offers at least one sample');
+  const fern = (QB.samples || []).find(s => s.file === 'FERN.BAS');
+  t.check(!!fern, 'one of them is FERN.BAS');
+  if (fern) {
+    let cerr = null;
+    try { new QB.Compiler(fern.source, fern.file).compile(); } catch (e) { cerr = e; }
+    t.check(!cerr, 'the fern sample compiles' + (cerr ? ` (line ${cerr.line}: ${cerr.message})` : ''));
+    const pkg = QB.prepare(read([{ path: fern.file, bytes: QB.toBytes(fern.source) }]));
+    t.check(pkg.entry === 'FERN.BAS', 'the fern sample starts by itself');
+    const mm = new QB.Machine({ files: { [fern.file]: fern.source }, onStatus: () => {} });
+    mm.start(fern.file);
+    for (let i = 0; i < 400 && mm.status === 'running'; i++) { now += 1000 / 60; mm.tick(now); }
+    let lit = 0; const fb = mm.screen.fb; for (let k = 0; k < fb.length; k++) if (fb[k]) lit++;
+    t.check(lit > 2000, 'running the fern lights up thousands of pixels (' + lit + ')');
+  }
+
   Object.defineProperty(globalThis, 'performance', { value: realPerformance, configurable: true, writable: true });
 };
