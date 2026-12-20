@@ -82,6 +82,25 @@ module.exports = async function (t) {
     want.forEach((line, i) => t.check(got[i] === line, `${name} line ${i + 1}: expected "${line}", got "${got[i]}"`));
   }
 
+  t.section('FILES patterns');
+  // DOS allows ( ) $ { } and similar in file names; FILES must match them as plain characters
+  const listed = screenText('LIST.BAS', [
+    'OPEN "A(1).DAT" FOR OUTPUT AS #1: CLOSE #1',
+    'OPEN "A1.DAT" FOR OUTPUT AS #1: CLOSE #1',
+    'OPEN "$X.DAT" FOR OUTPUT AS #1: CLOSE #1',
+    'FILES "A(1).DAT"',
+    'FILES "$X.*"',
+    'FILES "A(.DAT"',
+    'END'
+  ].join('\r\n')).split('\n');
+  [
+    ['A(1).DAT', 'FILES "A(1).DAT" lists that file, not A1.DAT'],
+    [' 1048576 Bytes free', 'and then the free space'],
+    ['$X.DAT', 'FILES "$X.*" lists $X.DAT'],
+    [' 1048576 Bytes free', 'and then the free space'],
+    ['File not found', 'FILES "A(.DAT" says File not found instead of crashing']
+  ].forEach(([line, what], i) => t.check(listed[i] === line, `${what}: expected "${line}", got "${listed[i]}"`));
+
   t.section('Packages');
   const boxes = 'PRINT "\u2554\u2550\u2557 \u00e9"\r\n';                 // box drawing and an accent, as UTF-8
   const cp437 = new Uint8Array([...enc('PRINT "'), 0xC9, 0xCD, 0xBB, 0x20, 0x82, ...enc('"\r\n')]);
