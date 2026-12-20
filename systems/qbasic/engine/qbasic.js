@@ -3455,8 +3455,10 @@
       this.store.set(y, this.store.get(x)); this.store.delete(x);
     }
     listFiles(spec) {
-      const pat = this.fileName(spec || '*.*').replace(/\./g, '\\.').replace(/\*/g, '.*').replace(/\?/g, '.');
-      const re = new RegExp('^' + (pat.indexOf('\\.') < 0 ? pat + '(\\..*)?' : pat) + '$');
+      // escape every regex character a name can hold (like dBase's wildcards), then turn * and ? into wildcards
+      const name = this.fileName(spec || '*.*');
+      const pat = name.replace(/[.+^${}()|[\]\\]/g, '\\$&').replace(/\*/g, '.*').replace(/\?/g, '.');
+      const re = new RegExp('^' + (name.includes('.') ? pat : pat + '(\\..*)?') + '$');
       const names = [...this.store.keys()].filter(n => !n.startsWith('#') && re.test(n)).sort();
       const s = this.screen;
       if (!names.length) { s.write('File not found'); s.newline(); return; }
