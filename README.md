@@ -1,5 +1,7 @@
 # emulator.sh
 
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](https://github.com/the-shop/mitnc/blob/main/LICENSE)
+
 Old programs, running unchanged in your browser. Drop the files on the page and they run as they did on the original machine. Or type a program and run it.
 
 The systems are **QBasic 1.1** for MS-DOS and **dBase III Plus**.
