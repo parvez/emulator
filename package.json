@@ -2,7 +2,7 @@
   "name": "emulator",
   "version": "2.0.0",
   "description": "emulator.sh: old programs, running unchanged in the browser. QBasic first.",
-  "license": "SEE LICENSE IN LICENSE",
+  "license": "MIT",
   "private": true,
   "scripts": {
     "start": "node tools/serve.js",
